@@ -15,7 +15,7 @@
     "catalog:import": "node --env-file-if-exists=.env prisma/import-external-products.js",
     "test": "jest --runInBand",
     "test:unit": "jest tests/unit --runInBand",
-    "test:integration": "jest tests/integration --runInBand",
+    "test:integration": "jest tests/integration --runInBand --testMatch=\"**/tests/integration/**/*.test.js\"",
     "test:coverage": "jest --coverage --runInBand"
   },
   "engines": {

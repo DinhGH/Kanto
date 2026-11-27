@@ -5,12 +5,15 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { ApiError } from '@/lib/apiClient';
 import { sendSupportMessage } from '@/features/chatbot/supportApi';
+import { CitationList } from '@/features/chatbot/CitationList';
+import type { SupportCitation } from '@/lib/types';
 
 interface ChatMessage {
   id: string;
   sender: 'user' | 'assistant';
   text: string;
   escalated?: boolean;
+  citations?: SupportCitation[];
 }
 
 const SUGGESTED_QUESTIONS = [
@@ -47,6 +50,7 @@ export function SupportCenterPage() {
         sender: 'assistant',
         text: response.answer,
         escalated: response.escalated,
+        citations: response.citations,
       };
       setMessages((prev) => [...prev, assistantMsg]);
     } catch (err) {
@@ -153,6 +157,7 @@ export function SupportCenterPage() {
                   }`}
                 >
                   <p className="whitespace-pre-line">{msg.text}</p>
+                  {msg.sender === 'assistant' && <CitationList citations={msg.citations ?? []} />}
 
                   {msg.sender === 'assistant' && msg.escalated && (
                     <div className="mt-3 flex items-center gap-2 rounded-xl border border-[#F2D8AE] bg-[#FDF6EC] px-3 py-2 text-xs font-medium text-[#7A460E]">
