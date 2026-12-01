@@ -8,7 +8,7 @@ AUTH-002 user-requested extension: retain Google and add [email-first verified r
 
 ## Boundaries and stack
 
-React + Vite + Tailwind implements seven screens for the approximately 20-logic baseline. Express is the only application gateway to PostgreSQL through Prisma. Google provides identity; the API issues its own JWT session. Stripe Checkout is the sole external payment service and handles test card entry. A server-side support service retrieves approved internal documents before calling a configured AI provider. The browser never receives database, OAuth client, Stripe secret, or AI credentials.
+React + Vite + Tailwind implements the active catalog, order and payment flows. Express is the only application gateway to PostgreSQL through Prisma. Google provides identity; the API issues its own JWT session. Stripe Checkout is the sole external payment service and handles test card entry. The former support service remains roadmap code and is not mounted by the active app. The browser never receives database, OAuth client, Stripe secret, or AI credentials.
 
 A modular monolith keeps catalog, cart, checkout, orders, administration and identity in one backend. The public support route delegates to an isolated support runtime without commerce/session/payment credentials; a module sharing the API's secrets is insufficient. A separate worker process from the same backend package reconciles payments and expired reservations using PostgreSQL as durable work storage. No Redis, vector database, or message broker is required for this scope. Parameterized keyword retrieval over approved document chunks is adequate initially; replace retrieval behind the same interface if evaluation warrants embeddings.
 

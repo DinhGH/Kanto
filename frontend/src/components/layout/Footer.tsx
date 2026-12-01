@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ShieldCheck, Truck, Sparkles } from 'lucide-react';
+import { ShieldCheck, Truck } from 'lucide-react';
 
 export function Footer() {
   return (
@@ -38,10 +38,6 @@ export function Footer() {
               <Truck className="h-4 w-4 text-[#157347] shrink-0" aria-hidden="true" />
               <span>Real-time server-verified inventory reservations</span>
             </div>
-            <div className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-[#9A5B13] shrink-0" aria-hidden="true" />
-              <span>Grounded AI Support with cited store policies</span>
-            </div>
           </div>
 
           <div className="md:col-span-3 space-y-2.5">
@@ -51,9 +47,6 @@ export function Footer() {
             <div className="flex flex-col gap-2 text-sm text-[#555E6D]">
               <Link to="/" className="hover:text-[#11151C] transition-colors">
                 Catalog
-              </Link>
-              <Link to="/support" className="hover:text-[#11151C] transition-colors">
-                AI Support
               </Link>
               <Link to="/account" className="hover:text-[#11151C] transition-colors">
                 Orders

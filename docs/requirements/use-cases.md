@@ -1,6 +1,6 @@
 # Use cases
 
-Task ARCH-001. All routes and DTOs refer to [API v1](../api/api-contract.md). Policy-dependent behavior is draft. The right-sized baseline contains approximately 20 business logics, 10 API groups and 7 screens. Each use case includes acceptance evidence in [test strategy](../testing/test-strategy.md).
+Task ARCH-001. All routes and DTOs refer to [API v1](../api/api-contract.md). The active implementation is limited to catalog browsing/search, order creation, and payment; auth/cart are supporting dependencies. The remaining use cases are roadmap/reference material and are not exposed by the current runtime. Each active use case includes acceptance evidence in [test strategy](../testing/test-strategy.md).
 
 | Use case | Actor / precondition | Main flow and postcondition | Alternatives and failures | Functions |
 |---|---|---|---|---|

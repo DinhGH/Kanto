@@ -182,15 +182,16 @@ function createApp(overrides = {}) {
   });
   app.use('/api/v1/docs', swaggerUi.serve, swaggerUi.setup(openApiSpec));
 
-  // 8. API v1 Business Routes
+  // 8. API v1 Core Scope: catalog, order creation and payment.
+  // Auth/cart remain infrastructure dependencies for customer-owned orders.
   app.use('/api/v1/auth', createAuthRouter({ authService, authMiddleware, rateLimiter }));
   app.use('/api/v1/categories', createCategoriesRouter({ categoriesRepository, rateLimiter }));
   app.use('/api/v1/products', createProductsRouter({ productsRepository, rateLimiter }));
   app.use('/api/v1/cart', createCartRouter({ cartService, authMiddleware, rateLimiter }));
   app.use('/api/v1/orders', createOrdersRouter({ ordersService, authMiddleware, rateLimiter }));
   app.use('/api/v1/checkout', createCheckoutRouter({ paymentsService, authMiddleware, rateLimiter }));
-  app.use('/api/v1/admin', createAdminRouter({ adminService, authMiddleware, rateLimiter }));
-  app.use('/api/v1/support', createChatRouter({ chatService, authMiddleware, rateLimiter }));
+
+  // Admin and AI support are intentionally outside the reduced product scope.
 
   // 9. 404 and centralized error normalization
   app.use(notFoundHandler);

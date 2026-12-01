@@ -1,6 +1,6 @@
 # Test strategy
 
-Task ARCH-001. The right-sized project has three test layers for approximately 20 business logics, 10 API groups and 7 screens. These scenarios are a starter set, intentionally partial: some overlap, some cover only one branch, and a failing scenario is useful evidence rather than a reason to remove the case.
+Task ARCH-001. The active project tests three customer-facing functions: catalog browsing/search, order creation, and payment. Auth/cart are supporting dependencies. Admin and AI support are excluded from the active runtime; their existing tests are regression/reference coverage until those features are re-enabled. Health/operational endpoints are supporting infrastructure.
 
 ## Test-tool policy
 
@@ -19,7 +19,7 @@ Unit and integration tests may fail while a feature is incomplete. Record the fa
 - `UNIT-PAY-01`: accept only a test-mode Stripe signature and reject live-mode, mismatched-amount or malformed events.
 - `UNIT-AI-01`: return exact safe escalation when evidence is missing; reject draft citations, prompt injection and unsupported output.
 
-Coverage is intentionally incomplete: password/mail compatibility tests and deeper worker branches remain regression coverage, not part of the 20-logic MVP acceptance count.
+Coverage is intentionally incomplete: password/mail compatibility tests and deeper worker branches remain regression coverage, not part of the three-function MVP acceptance count.
 
 ## Integration scenarios (Jest + Supertest)
 
@@ -39,7 +39,7 @@ The integration list does not yet cover every API error, migration restore, prov
 - `SYS-03`: customer starts Stripe Checkout, returns after a deterministic signed webhook, and sees actual order status rather than trusting a URL flag.
 - `SYS-04`: customer sees only own order history, cancels a pending order, and receives a clear rejection for a paid-order cancellation.
 - `SYS-05`: admin edits/archives a product and advances a paid order; a customer cannot reach the admin workflow.
-- `SYS-06`: visitor asks AI support and sees citations or safe escalation; personal data is not echoed.
+- The former AI-support journey is roadmap coverage and is not part of the active MVP test gate.
 
 These journeys cover primary happy paths and a few security/error paths, not all seven screens, browsers, accessibility rules or payment-provider challenge flows. Run Chromium in CI; use Firefox/WebKit and real Google/Stripe sandbox smoke tests as opt-in release checks.
 

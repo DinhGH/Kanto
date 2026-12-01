@@ -17,12 +17,6 @@ const CheckoutPage = lazy(() =>
 const AccountPage = lazy(() =>
   import('@/pages/AccountPage').then((m) => ({ default: m.AccountPage }))
 );
-const AdminDashboardPage = lazy(() =>
-  import('@/pages/AdminDashboardPage').then((m) => ({ default: m.AdminDashboardPage }))
-);
-const SupportCenterPage = lazy(() =>
-  import('@/pages/SupportCenterPage').then((m) => ({ default: m.SupportCenterPage }))
-);
 const LoginPage = lazy(() => import('@/pages/LoginPage').then((m) => ({ default: m.LoginPage })));
 const RegisterPage = lazy(() =>
   import('@/pages/RegisterPage').then((m) => ({ default: m.RegisterPage }))
@@ -55,8 +49,6 @@ export function App() {
                 <Route path="verify-email" element={<VerifyEmailPage />} />
                 <Route path="forgot-password" element={<ForgotPasswordPage />} />
                 <Route path="reset-password" element={<ResetPasswordPage />} />
-                <Route path="support" element={<SupportCenterPage />} />
-
                 <Route
                   path="cart"
                   element={
@@ -81,15 +73,6 @@ export function App() {
                     </ProtectedRoute>
                   }
                 />
-                <Route
-                  path="admin"
-                  element={
-                    <ProtectedRoute requireAdmin>
-                      <AdminDashboardPage />
-                    </ProtectedRoute>
-                  }
-                />
-
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>

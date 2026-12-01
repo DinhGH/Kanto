@@ -3,8 +3,6 @@ import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
   ShoppingCart,
   User as UserIcon,
-  ShieldCheck,
-  MessageSquareText,
   Menu,
   X,
   LogOut,
@@ -18,7 +16,7 @@ import { useTheme } from '@/features/theme/ThemeContext';
 import { Button } from '@/components/ui/Button';
 
 export function Navbar() {
-  const { user, isAuthenticated, isAdmin, logout } = useAuth();
+  const { user, isAuthenticated, logout } = useAuth();
   const { itemCount, clearLocalCart } = useCart();
   const { isDark, toggleTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -82,20 +80,10 @@ export function Navbar() {
             <NavLink to="/" end className={navLinkClass}>
               Catalog
             </NavLink>
-            <NavLink to="/support" className={navLinkClass}>
-              <MessageSquareText className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>AI Support</span>
-            </NavLink>
             {isAuthenticated && (
               <NavLink to="/account" className={navLinkClass}>
                 <UserIcon className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Account</span>
-              </NavLink>
-            )}
-            {isAdmin && (
-              <NavLink to="/admin" className={navLinkClass}>
-                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Admin</span>
               </NavLink>
             )}
           </nav>
@@ -211,20 +199,10 @@ export function Navbar() {
             <ShoppingCart className="h-4 w-4" aria-hidden="true" />
             <span>Cart ({itemCount})</span>
           </NavLink>
-          <NavLink to="/support" onClick={() => setMobileOpen(false)} className={mobileNavLinkClass}>
-            <MessageSquareText className="h-4 w-4" aria-hidden="true" />
-            <span>AI Support</span>
-          </NavLink>
           {isAuthenticated && (
             <NavLink to="/account" onClick={() => setMobileOpen(false)} className={mobileNavLinkClass}>
               <UserIcon className="h-4 w-4" aria-hidden="true" />
               <span>Account and orders</span>
-            </NavLink>
-          )}
-          {isAdmin && (
-            <NavLink to="/admin" onClick={() => setMobileOpen(false)} className={mobileNavLinkClass}>
-              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-              <span>Admin dashboard</span>
             </NavLink>
           )}
 
