@@ -1,12 +1,10 @@
 import { apiClient } from '@/lib/apiClient';
 import type {
-  AdminProductQueryParams,
   Category,
   DataEnvelope,
   Page,
   Product,
   ProductQueryParams,
-  ProductWrite,
 } from '@/lib/types';
 
 interface CacheEntry<T> {
@@ -149,43 +147,4 @@ export async function listCategories(options: { bypassCache?: boolean } = {}): P
     });
 
   return categoriesInFlight;
-}
-
-export async function listAdminProducts(params: AdminProductQueryParams = {}): Promise<Page<Product>> {
-  const response = await apiClient.get<Page<Product>>('/admin/products', {
-    params: cleanQuery(params as Record<string, unknown>),
-  });
-  return response.data;
-}
-
-export async function getAdminProduct(productId: string): Promise<Product> {
-  const response = await apiClient.get<DataEnvelope<Product>>(
-    `/admin/products/${encodeURIComponent(productId)}`
-  );
-  return response.data.data;
-}
-
-export async function createAdminProduct(payload: ProductWrite): Promise<Product> {
-  const response = await apiClient.post<DataEnvelope<Product>>('/admin/products', payload);
-  invalidateCatalogCache();
-  return response.data.data;
-}
-
-export async function updateAdminProduct(
-  productId: string,
-  payload: Partial<ProductWrite> & { version: number }
-): Promise<Product> {
-  const response = await apiClient.patch<DataEnvelope<Product>>(
-    `/admin/products/${encodeURIComponent(productId)}`,
-    payload
-  );
-  invalidateCatalogCache();
-  return response.data.data;
-}
-
-export async function archiveAdminProduct(productId: string, version: number): Promise<void> {
-  await apiClient.delete(`/admin/products/${encodeURIComponent(productId)}`, {
-    data: { version },
-  });
-  invalidateCatalogCache();
 }

@@ -22,7 +22,6 @@ const { SlidingWindowRateLimiter } = require('./middleware/rateLimit');
 const { methodNotAllowed, notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 
 const { StripeClient } = require('./integrations/stripe/stripe.client');
-const { LlmClient } = require('./integrations/llm/llm.client');
 const { createMailAdapter } = require('./integrations/mail/mail.adapter');
 
 const { AuthRepository } = require('./modules/auth/auth.repository');
@@ -46,13 +45,6 @@ const { createOrdersRouter } = require('./modules/orders/orders.routes');
 
 const { PaymentsService } = require('./modules/payments/payments.service');
 const { createCheckoutRouter, createWebhookRouter } = require('./modules/payments/payments.routes');
-
-const { AdminService } = require('./modules/admin/admin.service');
-const { createAdminRouter } = require('./modules/admin/admin.routes');
-
-const { KnowledgeRepository } = require('./modules/chat/knowledge.repository');
-const { ChatService } = require('./modules/chat/chat.service');
-const { createChatRouter } = require('./modules/chat/chat.routes');
 
 function createHealthRouter({ checkReadiness }) {
   const router = express.Router();
@@ -83,7 +75,6 @@ function createApp(overrides = {}) {
   const prisma = overrides.prisma || getPrismaClient();
   const rateLimiter = overrides.rateLimiter || new SlidingWindowRateLimiter();
   const stripeClient = overrides.stripeClient || new StripeClient();
-  const llmClient = overrides.llmClient || new LlmClient();
   const mailAdapter = overrides.mailAdapter || createMailAdapter(config.mail);
 
   const authRepository = overrides.authRepository || new AuthRepository(prisma);
@@ -120,14 +111,6 @@ function createApp(overrides = {}) {
     ordersService.onOrderAlreadyPaid = (orderId, remoteSession) =>
       paymentsService.settleOrderPaidFromStripeSession(orderId, remoteSession);
   }
-  const adminService =
-    overrides.adminService ||
-    new AdminService(prisma, { productsRepository, ordersService });
-  const knowledgeRepository = overrides.knowledgeRepository || new KnowledgeRepository(prisma);
-  const chatService =
-    overrides.chatService ||
-    new ChatService({ knowledgeRepository, llmClient, productsRepository });
-
   const checkReadiness =
     overrides.checkReadiness ||
     (async () => {
@@ -211,11 +194,7 @@ function createApp(overrides = {}) {
       idempotencyService,
       ordersService,
       paymentsService,
-      adminService,
-      knowledgeRepository,
-      chatService,
       stripeClient,
-      llmClient,
       rateLimiter,
     },
   };

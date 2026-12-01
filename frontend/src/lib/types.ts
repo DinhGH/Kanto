@@ -158,17 +158,6 @@ export interface ErrorBody {
   };
 }
 
-export interface ProductWrite {
-  sku: string;
-  name: string;
-  description: string;
-  categoryId: UUID;
-  price: Money;
-  imageUrl: string | null;
-  stockOnHand: number;
-  active: boolean;
-}
-
 export type ProductSort = 'newest' | 'price_asc' | 'price_desc' | 'name_asc';
 
 export interface ProductQueryParams {
@@ -182,27 +171,10 @@ export interface ProductQueryParams {
   pageSize?: number;
 }
 
-export interface AdminProductQueryParams extends ProductQueryParams {
-  active?: boolean;
-}
-
 export interface OrderQueryParams {
   page?: number;
   pageSize?: number;
   status?: OrderStatus;
-}
-
-export interface SupportCitation {
-  documentId: string;
-  title: string;
-  version: string;
-  section: string;
-}
-
-export interface SupportResponse {
-  answer: string;
-  citations: SupportCitation[];
-  escalated: boolean;
 }
 
 export interface DataEnvelope<T> {
