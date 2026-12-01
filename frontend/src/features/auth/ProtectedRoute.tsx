@@ -37,7 +37,7 @@ export function ProtectedRoute({ children, requireAdmin = false }: ProtectedRout
           <Link to="/">
             <Button variant="primary">Return to catalog</Button>
           </Link>
-          <Link to="/account">
+          <Link to="/checkout">
             <Button variant="outline">My account</Button>
           </Link>
         </div>

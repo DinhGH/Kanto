@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
   ShoppingCart,
-  User as UserIcon,
   Menu,
   X,
   LogOut,
@@ -80,12 +79,6 @@ export function Navbar() {
             <NavLink to="/" end className={navLinkClass}>
               Catalog
             </NavLink>
-            {isAuthenticated && (
-              <NavLink to="/account" className={navLinkClass}>
-                <UserIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Account</span>
-              </NavLink>
-            )}
           </nav>
         </div>
 
@@ -120,17 +113,9 @@ export function Navbar() {
 
           {isAuthenticated ? (
             <div className="flex items-center gap-2 pl-3 border-l border-[#E6E4DD]">
-              <Link
-                to="/account"
-                className="flex items-center gap-2 rounded-full bg-[#F3F2EE] py-1 pl-1.5 pr-3 transition-colors hover:bg-[#EAE7DF]"
-              >
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0F4C81] text-xs font-semibold text-white">
-                  {userInitial}
-                </span>
-                <span className="max-w-32 truncate text-xs font-medium text-[#11151C]">
-                  {user?.displayName}
-                </span>
-              </Link>
+              <span className="max-w-32 truncate text-xs font-medium text-[#11151C]">
+                {user?.displayName || userInitial}
+              </span>
               <Button variant="ghost" size="sm" loading={loggingOut} onClick={handleLogout}>
                 <LogOut className="h-4 w-4" aria-hidden="true" />
                 <span>Sign out</span>
@@ -199,12 +184,6 @@ export function Navbar() {
             <ShoppingCart className="h-4 w-4" aria-hidden="true" />
             <span>Cart ({itemCount})</span>
           </NavLink>
-          {isAuthenticated && (
-            <NavLink to="/account" onClick={() => setMobileOpen(false)} className={mobileNavLinkClass}>
-              <UserIcon className="h-4 w-4" aria-hidden="true" />
-              <span>Account and orders</span>
-            </NavLink>
-          )}
 
           <div className="border-t border-[#E6E4DD] pt-3 mt-2">
             {isAuthenticated ? (

@@ -48,8 +48,8 @@ export function Footer() {
               <Link to="/" className="hover:text-[#11151C] transition-colors">
                 Catalog
               </Link>
-              <Link to="/account" className="hover:text-[#11151C] transition-colors">
-                Orders
+              <Link to="/checkout" className="hover:text-[#11151C] transition-colors">
+                Checkout
               </Link>
               <Link to="/cart" className="hover:text-[#11151C] transition-colors">
                 Shopping Cart

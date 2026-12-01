@@ -1,6 +1,6 @@
 # Business requirements
 
-Task ARCH-001. Current implementation scope: three customer-facing functions only — product browsing/search, order creation, and payment. Auth and cart are supporting dependencies for customer-owned orders. Admin management and AI support are outside the active runtime scope. The earlier 20-function/10-group plan is retained below as a roadmap, not as the current delivery target. All commercial policies are DRAFT requiring owner approval.
+Task ARCH-001. Current implementation scope: product browsing/search, order creation, and payment, covered by exactly 20 unit test functions and 10 business API endpoints. Auth and cart are supporting dependencies for customer-owned orders. Admin management, AI support, order history/cancellation, and password recovery are outside the active runtime scope. All commercial policies are DRAFT requiring owner approval.
 
 SEC-001 makes defense-in-depth security and user privacy mandatory: use the [threat model](../security/threat-model.md), [fifteen measurable security gates](../security/security-requirements.md) and [security testing plan](../security/security-testing-plan.md). ASVS5.0.0 Level2 is the verification target, with applicable privacy requirements determined before real-user collection. Functional completeness does not waive these requirements; no claim of complete security/compliance is made.
 

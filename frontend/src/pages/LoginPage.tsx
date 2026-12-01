@@ -170,15 +170,6 @@ export function LoginPage() {
             disabled={submitting}
           />
 
-          <div className="flex items-center justify-end">
-            <Link
-              to="/forgot-password"
-              className="text-xs font-medium text-[#0F4C81] hover:underline"
-            >
-              Forgot password?
-            </Link>
-          </div>
-
           <Button
             type="submit"
             variant="primary"
@@ -200,22 +191,12 @@ export function LoginPage() {
         <GoogleLoginButton />
 
         <div className="border-t border-[#DDE2E7] pt-4 text-xs text-[#6B7684] space-y-2">
-          <p>
-            New to Kanto?{' '}
-            <Link to="/register" className="font-medium text-[#0F4C81] hover:underline">
-              Create an account
-            </Link>
-          </p>
           <p>Sessions use HttpOnly cookies; no tokens are stored in browser storage.</p>
           <p>
             Just browsing?{' '}
             <Link to="/" className="font-medium text-[#0F4C81] hover:underline">
               Explore the catalog
             </Link>{' '}
-            or{' '}
-            <Link to="/support" className="font-medium text-[#0F4C81] hover:underline">
-              open AI Support
-            </Link>
             .
           </p>
         </div>

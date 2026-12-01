@@ -123,24 +123,24 @@ export async function resetPassword(input: {
   return res.data;
 }
 
-const ALLOWED_REDIRECT_PREFIXES = ['/account', '/cart', '/checkout', '/admin', '/products', '/support'];
+const ALLOWED_REDIRECT_PREFIXES = ['/cart', '/checkout', '/products'];
 
 export function getSafeInternalRedirect(candidate: unknown): string {
-  if (typeof candidate !== 'string' || !candidate) return '/account';
+  if (typeof candidate !== 'string' || !candidate) return '/checkout';
   const trimmed = candidate.trim();
   if (!trimmed.startsWith('/') || trimmed.startsWith('//') || trimmed.includes('\\')) {
-    return '/account';
+    return '/checkout';
   }
-  if (/[\u0000-\u001F\u007F]/.test(trimmed)) return '/account';
+  if (/[\u0000-\u001F\u007F]/.test(trimmed)) return '/checkout';
 
   let decoded = trimmed;
   try {
     decoded = decodeURIComponent(trimmed);
   } catch {
-    return '/account';
+    return '/checkout';
   }
   if (!decoded.startsWith('/') || decoded.startsWith('//') || decoded.includes('\\') || decoded.includes('://')) {
-    return '/account';
+    return '/checkout';
   }
 
   const pathname = trimmed.split('?')[0].split('#')[0];
@@ -148,7 +148,7 @@ export function getSafeInternalRedirect(candidate: unknown): string {
   const isAllowed = ALLOWED_REDIRECT_PREFIXES.some(
     (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
   );
-  return isAllowed ? trimmed : '/account';
+  return isAllowed ? trimmed : '/checkout';
 }
 
 export function extractAndClearFragmentToken(): string | null {

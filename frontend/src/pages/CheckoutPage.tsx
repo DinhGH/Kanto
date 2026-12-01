@@ -202,7 +202,7 @@ export function CheckoutPage() {
     return (
       <div className="mx-auto max-w-2xl space-y-6">
         <Link
-          to="/account"
+          to="/checkout"
           className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0F4C81] hover:underline"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -276,7 +276,7 @@ export function CheckoutPage() {
                 </Button>
               </div>
             ) : (
-              <Link to="/account" className="block">
+              <Link to="/checkout" className="block">
                 <Button variant="outline" className="w-full">
                   View order in account
                 </Button>

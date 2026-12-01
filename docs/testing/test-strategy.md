@@ -1,6 +1,6 @@
 # Test strategy
 
-Task ARCH-001. The active project tests three customer-facing functions: catalog browsing/search, order creation, and payment. Auth/cart are supporting dependencies. Admin and AI support are excluded from the active runtime; their existing tests are regression/reference coverage until those features are re-enabled. Health/operational endpoints are supporting infrastructure.
+Task ARCH-001. The active project is intentionally capped at 20 unit test functions and 10 business API endpoints. The 10 endpoints are: categories, products list/detail, cart read/add/update/delete, order creation, checkout session creation, and Stripe webhook ingestion. Auth and health are supporting infrastructure; Admin, AI Support, order history, cancellation, and password-recovery flows are excluded.
 
 ## Test-tool policy
 
