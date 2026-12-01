@@ -1,17 +1,13 @@
 const express = require('express');
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
-const swaggerUi = require('swagger-ui-express');
 
 const { config } = require('./config/env');
 const { getPrismaClient } = require('./config/prisma');
-const { AppError } = require('./config/errors');
-const { openApiSpec } = require('./config/swagger');
 
 const {
   requestIdMiddleware,
   securityHeadersMiddleware,
-  noStoreMiddleware,
 } = require('./middleware/requestContext');
 const {
   strictJsonBodyMiddleware,
@@ -19,7 +15,7 @@ const {
 } = require('./middleware/jsonParser');
 const { createAuthMiddleware, isAllowedOrigin } = require('./middleware/auth');
 const { SlidingWindowRateLimiter } = require('./middleware/rateLimit');
-const { methodNotAllowed, notFoundHandler, errorHandler } = require('./middleware/errorHandler');
+const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 
 const { StripeClient } = require('./integrations/stripe/stripe.client');
 const { createMailAdapter } = require('./integrations/mail/mail.adapter');
@@ -28,7 +24,6 @@ const { AuthRepository } = require('./modules/auth/auth.repository');
 const { PasswordService } = require('./modules/auth/password.service');
 const { AuthMailWorker } = require('./modules/auth/authMail.worker');
 const { AuthService } = require('./modules/auth/auth.service');
-const { createAuthRouter } = require('./modules/auth/auth.routes');
 
 const { CategoriesRepository } = require('./modules/categories/categories.repository');
 const { createCategoriesRouter } = require('./modules/categories/categories.routes');
@@ -45,31 +40,6 @@ const { createOrdersRouter } = require('./modules/orders/orders.routes');
 
 const { PaymentsService } = require('./modules/payments/payments.service');
 const { createCheckoutRouter, createWebhookRouter } = require('./modules/payments/payments.routes');
-
-function createHealthRouter({ checkReadiness }) {
-  const router = express.Router();
-  router.use(noStoreMiddleware);
-
-  router.get('/live', (req, res) => {
-    return res.status(200).json({ status: 'ok' });
-  });
-  router.all('/live', methodNotAllowed(['GET']));
-
-  router.get('/ready', async (req, res, next) => {
-    try {
-      const ok = await checkReadiness();
-      if (!ok) {
-        return next(new AppError(503, 'SERVICE_UNAVAILABLE', 'Database readiness check failed.'));
-      }
-      return res.status(200).json({ status: 'ready' });
-    } catch (_) {
-      return next(new AppError(503, 'SERVICE_UNAVAILABLE', 'Database readiness check failed.'));
-    }
-  });
-  router.all('/ready', methodNotAllowed(['GET']));
-
-  return router;
-}
 
 function createApp(overrides = {}) {
   const prisma = overrides.prisma || getPrismaClient();
@@ -111,13 +81,6 @@ function createApp(overrides = {}) {
     ordersService.onOrderAlreadyPaid = (orderId, remoteSession) =>
       paymentsService.settleOrderPaidFromStripeSession(orderId, remoteSession);
   }
-  const checkReadiness =
-    overrides.checkReadiness ||
-    (async () => {
-      await prisma.$queryRaw`SELECT 1`;
-      return true;
-    });
-
   const app = express();
   app.disable('x-powered-by');
   if (config.trustProxy) {
@@ -154,20 +117,7 @@ function createApp(overrides = {}) {
   app.use(cookieParser());
   app.use(strictJsonBodyMiddleware(16 * 1024));
 
-  // 6. Operational Health routes (root and /api/v1)
-  const healthRouter = createHealthRouter({ checkReadiness });
-  app.use('/health', healthRouter);
-  app.use('/api/v1/health', healthRouter);
-
-  // 7. OpenAPI / Swagger documentation
-  app.get('/api/v1/openapi.json', (req, res) => {
-    res.status(200).json(openApiSpec);
-  });
-  app.use('/api/v1/docs', swaggerUi.serve, swaggerUi.setup(openApiSpec));
-
-  // 8. API v1 Core Scope: catalog, order creation and payment.
-  // Auth/cart remain infrastructure dependencies for customer-owned orders.
-  app.use('/api/v1/auth', createAuthRouter({ authService, authMiddleware, rateLimiter }));
+  // Active runtime: exactly 10 business endpoints.
   app.use('/api/v1/categories', createCategoriesRouter({ categoriesRepository, rateLimiter }));
   app.use('/api/v1/products', createProductsRouter({ productsRepository, rateLimiter }));
   app.use('/api/v1/cart', createCartRouter({ cartService, authMiddleware, rateLimiter }));
